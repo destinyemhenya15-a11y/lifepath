@@ -72,12 +72,12 @@ input,textarea{width:100%;background:#0d1727;border:1px solid #34445c;color:var(
     <div class="eyebrow">SMART LEARNING</div><h1>Learn with confidence.</h1><p class="sub">Work through questions, make study notes and test what you've learned.</p>
     <div class="grid">
       <div class="card span-7">
-        <h2>Homework helper</h2><p class="muted">Enter a question and choose what kind of help you need. This prototype saves your question on this page; a live AI answer service still needs to be connected.</p>
+        <h2>Homework helper</h2><p class="muted">Enter a question and choose what kind of help you need. LIFEPATH AI will help explain your question and guide your learning.</p>
         <div class="field"><label for="subject">Subject</label><input id="subject" placeholder="e.g. Biology, Mathematics, Nursing"></div>
         <div class="field"><label for="question">Your question</label><textarea id="question" placeholder="Type or paste your homework question here…"></textarea></div>
         <div class="field"><label for="helpStyle">How should LIFEPATH help?</label><select id="helpStyle"><option>Explain it step by step</option><option>Give me hints first</option><option>Check my own answer</option><option>Summarise the topic</option></select></div>
-        <button class="btn" id="prepareQuestion">Prepare my question</button>
-        <div id="questionFeedback" class="notice" aria-live="polite">Your question will be prepared here. AI-powered answers are not connected in this preview.</div>
+        <button class="btn" id="prepareQuestion">Ask LIFEPATH AI</button>
+        <div id="questionFeedback" class="notice" aria-live="polite">Your AI answer will appear here.</div>
       </div>
       <div class="card span-5">
         <h2>Quick knowledge check</h2><p class="muted">A sample question to try the quiz feature.</p>
@@ -130,19 +130,75 @@ input,textarea{width:100%;background:#0d1727;border:1px solid #34445c;color:var(
 <script>
 (() => {
  const $=id=>document.getElementById(id);
+ const API_URL='https://lifepath.destinyemhenya15.workers.dev';
  const pages=['home','learn','fitness','growth','profile'];
  function go(page){pages.forEach(p=>$(p).classList.toggle('active',p===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
  document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
  document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
  $('today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());
 
- // Homework question capture: intentionally no fake AI answer.
- $('prepareQuestion').addEventListener('click',()=>{
-   const q=$('question').value.trim(), subject=$('subject').value.trim(), style=$('helpStyle').value;
-   if(!q){$('questionFeedback').textContent='Please enter your homework question first.';return;}
-   $('questionFeedback').textContent='Question prepared ('+(subject||'No subject selected')+'). Help requested: '+style+'. Your question is ready for the AI learning service when it is connected.';
-   $('questionFeedback').classList.add('ok');
+ // LIFEPATH AI homework helper.
+ $('prepareQuestion').addEventListener('click',async()=>{
+   const q=$('question').value.trim();
+   const subject=$('subject').value.trim();
+   const style=$('helpStyle').value;
+   const feedback=$('questionFeedback');
+   const button=$('prepareQuestion');
+
+   if(!q){
+     feedback.textContent='Please enter your homework question first.';
+     feedback.classList.remove('ok');
+     return;
+   }
+
+   button.disabled=true;
+   button.textContent='LIFEPATH AI is thinking...';
+   feedback.textContent='Connecting to LIFEPATH AI. Please wait...';
+   feedback.classList.remove('ok');
+
+   try{
+     const response=await fetch(API_URL,{
+       method:'POST',
+       headers:{'Content-Type':'application/json'},
+       body:JSON.stringify({
+         subject:subject,
+         question:q,
+         helpStyle:style
+       })
+     });
+
+     const data=await response.json();
+
+     if(!response.ok){
+       throw new Error(data.error||data.message||'The AI service could not process your question.');
+     }
+
+     const answer=
+       data.answer||
+       data.response||
+       data.reply||
+       data.result||
+       data.output||
+       data.message||
+       data.text||
+       (data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content);
+
+     if(!answer){
+       throw new Error('The AI service responded, but no answer was found in its response.');
+     }
+
+     feedback.textContent=answer;
+     feedback.classList.add('ok');
+
+   }catch(error){
+     feedback.textContent='Unable to connect to LIFEPATH AI: '+error.message+' Please check that your Cloudflare Worker is deployed and configured to accept AI requests.';
+     feedback.classList.remove('ok');
+   }finally{
+     button.disabled=false;
+     button.textContent='Ask LIFEPATH AI';
+   }
  });
+
  document.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
    document.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
    $('quizResult').textContent=b.dataset.answer==='right'?'Correct! Spaced review and active recall help strengthen memory.':'Not quite. Try reviewing the topic and recalling it from memory.';
@@ -215,3 +271,5 @@ input,textarea{width:100%;background:#0d1727;border:1px solid #34445c;color:var(
 </script>
 </body>
 </html>
+
+HTML
