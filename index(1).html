@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>LIFEPATH — Your life, moving forward</title>
+<style>
+:root{color-scheme:dark;--bg:#0a1020;--surface:#121d30;--surface2:#18263b;--line:#283950;--text:#f4f7fb;--muted:#9aabc0;--mint:#65e6b7;--blue:#8cb8ff;--gold:#ffd27a;--pink:#f3a6d1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1b3651 0,transparent 42%),var(--bg);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--text);min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}
+.app{max-width:1180px;margin:auto;min-height:100vh;display:grid;grid-template-columns:245px 1fr}
+aside{padding:26px 18px;border-right:1px solid #25334a;background:#0c1525aa;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:2px;padding:4px 12px 30px}.logo span{color:var(--mint)}
+.nav{display:grid;gap:7px}.nav button{background:transparent;border:0;color:var(--muted);padding:13px 14px;border-radius:13px;text-align:left;display:flex;gap:12px;align-items:center;font-weight:650}.nav button.active,.nav button:hover{background:#1b2b40;color:var(--text)}.nav .ico{width:22px;text-align:center;font-size:1.05rem}
+.side-note{margin-top:auto;background:#14283a;border:1px solid #29465a;padding:14px;border-radius:16px;color:var(--muted);font-size:.82rem}.side-note strong{display:block;color:var(--mint);margin-bottom:5px}
+main{padding:30px clamp(17px,4vw,48px) 60px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:28px}.eyebrow{color:var(--mint);font-size:.75rem;letter-spacing:1.5px;font-weight:800;text-transform:uppercase}.top-right{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#25435a;color:var(--mint);font-weight:800}
+h1{font-size:clamp(1.9rem,5vw,2.8rem);letter-spacing:-1.3px;line-height:1.08;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 13px}h3{font-size:1rem;margin:0 0 6px}.muted{color:var(--muted)}.sub{color:var(--muted);max-width:650px;margin:0 0 24px}
+.page{display:none}.page.active{display:block}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:15px}.card{background:linear-gradient(145deg,#17243a,#111b2c);border:1px solid var(--line);border-radius:20px;padding:19px;min-width:0}.span-12{grid-column:span 12}.span-8{grid-column:span 8}.span-7{grid-column:span 7}.span-6{grid-column:span 6}.span-5{grid-column:span 5}.span-4{grid-column:span 4}
+.hero{padding:26px;background:linear-gradient(120deg,#173a40,#172a3e 58%,#242b48);border-color:#31565a;position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:28px;top:4px;font-size:110px;color:#ffffff0c}.hero p{color:#c0d4d7;max-width:540px}.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #3b5b61;border-radius:99px;padding:5px 10px;color:#b5f4dd;font-size:.75rem;font-weight:700}
+.bigstat{font-size:2rem;font-weight:850;letter-spacing:-1px}.statlabel{color:var(--muted);font-size:.8rem}.statrow{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:8px;background:#26364b;border-radius:99px;overflow:hidden;margin:12px 0 7px}.progress i{display:block;height:100%;background:var(--mint);border-radius:99px;width:0}
+.tile{display:flex;gap:13px;align-items:flex-start}.tile-icon{width:45px;height:45px;flex:0 0 45px;border-radius:14px;display:grid;place-items:center;font-size:1.25rem;background:#203b48}.tile p{color:var(--muted);font-size:.86rem;margin:3px 0 0}.linkbtn{border:0;background:transparent;color:var(--mint);padding:8px 0;font-weight:750}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:800;background:var(--mint);color:#08251b}.btn.secondary{background:#263850;color:var(--text);border:1px solid #3a4b62}.btn.ghost{background:transparent;color:var(--mint);border:1px solid #3a5d58}.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+input,textarea{width:100%;background:#0d1727;border:1px solid #34445c;color:var(--text);padding:12px 13px;border-radius:12px;outline:none}input:focus,textarea:focus{border-color:var(--mint)}textarea{min-height:110px;resize:vertical}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:.82rem;margin-bottom:6px}
+.list{display:grid;gap:10px}.listitem{display:flex;gap:10px;align-items:center;background:#101a2a;border:1px solid #26364b;border-radius:13px;padding:11px}.listitem input[type=checkbox]{width:18px;height:18px;accent-color:var(--mint)}.listitem .task{flex:1}.done{text-decoration:line-through;color:#7f91a8}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{background:#0d1727;border:1px solid #293950;border-radius:14px;padding:13px;text-align:center}.kpi strong{font-size:1.35rem;display:block}.kpi small{color:var(--muted)}
+.steps{text-align:center;padding:15px}.steps strong{font-size:clamp(3.5rem,14vw,5.2rem);line-height:1.1;letter-spacing:-3px}.steps small{display:block;color:var(--muted)}
+.notice{background:#2b2518;border:1px solid #69552c;color:#f6dda6;border-radius:13px;padding:12px 14px;font-size:.85rem;margin-top:12px}.notice.ok{background:#112b26;border-color:#285b4b;color:#b7f4dc}
+.quiz-opt{display:block;width:100%;text-align:left;background:#101a2a;border:1px solid #34445c;color:var(--text);padding:12px;border-radius:12px;margin:8px 0}.quiz-opt.selected{border-color:var(--mint);background:#18352f}.result{margin-top:12px;color:var(--mint);font-weight:700}
+.mobilebar{display:none}
+@media(max-width:800px){.app{display:block;padding-bottom:75px}aside{display:none}main{padding:20px 15px 35px}.mobilebar{display:grid;position:fixed;z-index:5;bottom:0;left:0;right:0;grid-template-columns:repeat(5,1fr);background:#0c1525f2;border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.mobilebar button{border:0;background:transparent;color:var(--muted);font-size:.68rem;padding:5px 1px}.mobilebar button b{display:block;font-size:1.1rem}.mobilebar button.active{color:var(--mint)}.span-8,.span-7,.span-6,.span-5,.span-4{grid-column:span 12}.top{margin-bottom:20px}.top-right .date{display:none}}
+@media(min-width:801px) and (max-width:1000px){.app{grid-template-columns:205px 1fr}.span-8,.span-7{grid-column:span 12}.span-5,.span-4{grid-column:span 6}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">LIFE<span>PATH</span></div>
+  <nav class="nav" id="sideNav">
+    <button class="active" data-page="home"><span class="ico">⌂</span>Overview</button>
+    <button data-page="learn"><span class="ico">✎</span>Smart Learning</button>
+    <button data-page="fitness"><span class="ico">⌁</span>Smart Fitness</button>
+    <button data-page="growth"><span class="ico">✦</span>Personal Growth</button>
+    <button data-page="profile"><span class="ico">◉</span>My Space</button>
+  </nav>
+  <div class="side-note"><strong>Your journey, your pace.</strong>LIFEPATH brings learning, movement and personal progress into one place.</div>
+</aside>
+<main>
+  <div class="top"><div><div class="eyebrow">One app. Many possibilities.</div><div class="muted" id="today"></div></div><div class="top-right"><span class="date muted">Your personal space</span><div class="avatar">L</div></div></div>
+
+  <section class="page active" id="home">
+    <div class="card hero span-12">
+      <span class="pill">✦ WELCOME TO LIFEPATH</span>
+      <h1>Make today count.</h1>
+      <p>A place to learn better, move more and keep growing. Start with one small step today.</p>
+      <div class="btnrow"><button class="btn" data-go="learn">Explore learning</button><button class="btn secondary" data-go="fitness">Open fitness</button></div>
+    </div>
+    <div class="grid" style="margin-top:15px">
+      <div class="card span-4"><div class="tile"><div class="tile-icon">✎</div><div><h3>Smart Learning</h3><p>Understand schoolwork, practise and build confidence.</p><button class="linkbtn" data-go="learn">Go to learning →</button></div></div></div>
+      <div class="card span-4"><div class="tile"><div class="tile-icon">⌁</div><div><h3>Smart Fitness</h3><p>Explore movement tracking and activity progress.</p><button class="linkbtn" data-go="fitness">Go to fitness →</button></div></div></div>
+      <div class="card span-4"><div class="tile"><div class="tile-icon">✦</div><div><h3>Personal Growth</h3><p>Set goals and keep track of small wins.</p><button class="linkbtn" data-go="growth">Go to growth →</button></div></div></div>
+      <div class="card span-7">
+        <div class="statrow"><h2>Today's snapshot</h2><span class="pill">Your progress</span></div>
+        <div class="kpis"><div class="kpi"><strong id="homeSteps">0</strong><small>Steps</small></div><div class="kpi"><strong id="homeTasks">0/0</strong><small>Goals done</small></div><div class="kpi"><strong id="homeStudy">0</strong><small>Study sessions</small></div></div>
+        <p class="muted" style="font-size:.82rem;margin-bottom:0">Fitness values appear after sensor tracking is available. Study sessions and goals update as you use the app.</p>
+      </div>
+      <div class="card span-5"><h2>A small reminder</h2><p class="muted">You don't have to change everything in one day. A little learning, a little movement and one completed goal can make a difference.</p><div class="pill">Progress over perfection</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="learn">
+    <div class="eyebrow">SMART LEARNING</div><h1>Learn with confidence.</h1><p class="sub">Work through questions, make study notes and test what you've learned.</p>
+    <div class="grid">
+      <div class="card span-7">
+        <h2>Homework helper</h2><p class="muted">Enter a question and choose what kind of help you need. This prototype saves your question on this page; a live AI answer service still needs to be connected.</p>
+        <div class="field"><label for="subject">Subject</label><input id="subject" placeholder="e.g. Biology, Mathematics, Nursing"></div>
+        <div class="field"><label for="question">Your question</label><textarea id="question" placeholder="Type or paste your homework question here…"></textarea></div>
+        <div class="field"><label for="helpStyle">How should LIFEPATH help?</label><select id="helpStyle"><option>Explain it step by step</option><option>Give me hints first</option><option>Check my own answer</option><option>Summarise the topic</option></select></div>
+        <button class="btn" id="prepareQuestion">Prepare my question</button>
+        <div id="questionFeedback" class="notice" aria-live="polite">Your question will be prepared here. AI-powered answers are not connected in this preview.</div>
+      </div>
+      <div class="card span-5">
+        <h2>Quick knowledge check</h2><p class="muted">A sample question to try the quiz feature.</p>
+        <p><b>Which habit can help you remember a topic better?</b></p>
+        <button class="quiz-opt" data-answer="wrong">Read it once and never revisit it</button>
+        <button class="quiz-opt" data-answer="right">Review it and practise recalling it</button>
+        <button class="quiz-opt" data-answer="wrong">Only highlight the whole page</button>
+        <div class="result" id="quizResult" aria-live="polite"></div>
+      </div>
+      <div class="card span-12"><h2>My study sessions</h2><p class="muted">Start a focused 25-minute study session. The timer runs while this page stays open.</p><div class="statrow"><div><div class="bigstat" id="studyClock">25:00</div><div class="statlabel">Focus timer</div></div><div class="btnrow"><button class="btn" id="studyStart">Start</button><button class="btn secondary" id="studyReset">Reset</button></div></div><div id="studyMessage" class="muted" style="margin-top:10px;font-size:.85rem">Ready when you are.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="fitness">
+    <div class="eyebrow">SMART FITNESS</div><h1>Move at your pace.</h1><p class="sub">Use your phone's motion sensor to estimate steps while this page is open. This is one part of LIFEPATH, not the whole app.</p>
+    <div class="grid">
+      <div class="card span-7">
+        <div class="statrow"><h2>Automatic activity tracking</h2><span class="pill" id="fitnessStatus">Not started</span></div>
+        <div class="steps"><strong id="steps">0</strong><small>steps detected</small></div>
+        <div class="kpis"><div class="kpi"><strong id="distance">0.00</strong><small>Est. km</small></div><div class="kpi"><strong id="activeTime">0:00</strong><small>Active time</small></div><div class="kpi"><strong id="cadence">0</strong><small>Steps/min</small></div></div>
+        <div class="btnrow"><button class="btn" id="startTracking">Start tracking</button><button class="btn secondary" id="stopTracking" disabled>Stop</button><button class="btn ghost" id="resetTracking">Reset</button></div>
+        <div class="notice" id="sensorMessage" aria-live="polite">For sensor access, open the app from a secure HTTPS website in Chrome and allow motion access if asked. Keep the page open while walking.</div>
+      </div>
+      <div class="card span-5"><h2>What this test supports</h2><div class="list">
+        <div class="listitem"><span>✓</span><div class="task"><b>Phone step estimate</b><div class="muted" style="font-size:.8rem">Uses motion sensor while page is active.</div></div></div>
+        <div class="listitem"><span>◷</span><div class="task"><b>Wearable connections</b><div class="muted" style="font-size:.8rem">Planned; not connected in this build.</div></div></div>
+        <div class="listitem"><span>◷</span><div class="task"><b>Automatic activity recognition</b><div class="muted" style="font-size:.8rem">Walking/running/cycling recognition needs further development.</div></div></div>
+        <div class="listitem"><span>◷</span><div class="task"><b>Background tracking</b><div class="muted" style="font-size:.8rem">Not supported by this browser prototype.</div></div></div>
+      </div><p class="muted" style="font-size:.8rem;margin-bottom:0">Step count and distance are estimates, not medical measurements.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="growth">
+    <div class="eyebrow">PERSONAL GROWTH</div><h1>Build your next step.</h1><p class="sub">Choose small goals and celebrate steady progress.</p>
+    <div class="grid">
+      <div class="card span-7"><h2>My daily goals</h2><div class="field"><label for="goalInput">Add a goal</label><div style="display:flex;gap:8px"><input id="goalInput" placeholder="e.g. Study for 30 minutes"><button class="btn" id="addGoal">Add</button></div></div><div class="list" id="goalList"></div><div class="progress"><i id="goalProgress"></i></div><div class="muted" id="goalCount" style="font-size:.82rem">0 goals completed</div></div>
+      <div class="card span-5"><h2>Weekly intention</h2><p class="muted">What is one thing you want to improve this week?</p><textarea id="intention" placeholder="This week, I want to…"></textarea><button class="btn" id="saveIntention" style="margin-top:10px">Save intention</button><div id="intentionMessage" class="muted" style="font-size:.82rem;margin-top:8px">Your intention stays in this browser.</div></div>
+    </div>
+  </section>
+
+  <section class="page" id="profile">
+    <div class="eyebrow">MY SPACE</div><h1>Your LIFEPATH space.</h1><p class="sub">A few preferences for your prototype experience.</p>
+    <div class="grid"><div class="card span-6"><h2>Profile</h2><div class="field"><label for="displayName">What should we call you?</label><input id="displayName" placeholder="Your name or nickname"></div><button class="btn" id="saveProfile">Save profile</button><div class="muted" id="profileMessage" style="font-size:.82rem;margin-top:8px">Saved on this device only.</div></div><div class="card span-6"><h2>About this build</h2><p class="muted">This is an early interactive LIFEPATH prototype. It demonstrates the app structure and some local features. It does not yet have user accounts, cloud syncing, a live AI connection or wearable integrations.</p><div class="pill">Early prototype · Version 0.1</div></div></div>
+  </section>
+</main>
+</div>
+<nav class="mobilebar" id="mobileNav">
+  <button class="active" data-page="home"><b>⌂</b>Home</button><button data-page="learn"><b>✎</b>Learn</button><button data-page="fitness"><b>⌁</b>Fitness</button><button data-page="growth"><b>✦</b>Growth</button><button data-page="profile"><b>◉</b>My Space</button>
+</nav>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const pages=['home','learn','fitness','growth','profile'];
+ function go(page){pages.forEach(p=>$(p).classList.toggle('active',p===page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
+ document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+ $('today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());
+
+ // Homework question capture: intentionally no fake AI answer.
+ $('prepareQuestion').addEventListener('click',()=>{
+   const q=$('question').value.trim(), subject=$('subject').value.trim(), style=$('helpStyle').value;
+   if(!q){$('questionFeedback').textContent='Please enter your homework question first.';return;}
+   $('questionFeedback').textContent='Question prepared ('+(subject||'No subject selected')+'). Help requested: '+style+'. Your question is ready for the AI learning service when it is connected.';
+   $('questionFeedback').classList.add('ok');
+ });
+ document.querySelectorAll('.quiz-opt').forEach(b=>b.addEventListener('click',()=>{
+   document.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
+   $('quizResult').textContent=b.dataset.answer==='right'?'Correct! Spaced review and active recall help strengthen memory.':'Not quite. Try reviewing the topic and recalling it from memory.';
+ }));
+ // Focus timer.
+ let remaining=1500, focusTimer=null;
+ function drawClock(){$('studyClock').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');}
+ $('studyStart').addEventListener('click',()=>{
+   if(focusTimer){clearInterval(focusTimer);focusTimer=null;$('studyStart').textContent='Resume';$('studyMessage').textContent='Timer paused.';return;}
+   if(remaining<=0)remaining=1500;
+   $('studyStart').textContent='Pause';$('studyMessage').textContent='Focus time is running.';
+   focusTimer=setInterval(()=>{remaining--;drawClock();if(remaining<=0){clearInterval(focusTimer);focusTimer=null;$('studyStart').textContent='Start again';$('studyMessage').textContent='Session complete. Well done!';}},1000);
+ });
+ $('studyReset').addEventListener('click',()=>{if(focusTimer)clearInterval(focusTimer);focusTimer=null;remaining=1500;drawClock();$('studyStart').textContent='Start';$('studyMessage').textContent='Timer reset.';});drawClock();
+
+ // Goals persist locally.
+ let goals=[];try{goals=JSON.parse(localStorage.getItem('lp_goals')||'[]')}catch(e){}
+ function saveGoals(){localStorage.setItem('lp_goals',JSON.stringify(goals));renderGoals();}
+ function renderGoals(){
+   $('goalList').innerHTML='';
+   goals.forEach((g,i)=>{const row=document.createElement('div');row.className='listitem';const cb=document.createElement('input');cb.type='checkbox';cb.checked=g.done;cb.addEventListener('change',()=>{goals[i].done=cb.checked;saveGoals()});const label=document.createElement('div');label.className='task'+(g.done?' done':'');label.textContent=g.text;const del=document.createElement('button');del.className='linkbtn';del.textContent='Remove';del.addEventListener('click',()=>{goals.splice(i,1);saveGoals()});row.append(cb,label,del);$('goalList').append(row);});
+   const done=goals.filter(g=>g.done).length;$('goalCount').textContent=done+' of '+goals.length+' goals completed';$('goalProgress').style.width=(goals.length?done/goals.length*100:0)+'%';$('homeTasks').textContent=done+'/'+goals.length;
+ }
+ $('addGoal').addEventListener('click',()=>{const t=$('goalInput').value.trim();if(!t)return;goals.push({text:t,done:false});$('goalInput').value='';saveGoals()});
+ $('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addGoal').click()});renderGoals();
+ $('saveIntention').addEventListener('click',()=>{localStorage.setItem('lp_intention',$('intention').value);$('intentionMessage').textContent='Your intention has been saved on this device.';});
+ $('intention').value=localStorage.getItem('lp_intention')||'';
+ $('saveProfile').addEventListener('click',()=>{localStorage.setItem('lp_name',$('displayName').value.trim());$('profileMessage').textContent='Profile saved on this device.';});
+ $('displayName').value=localStorage.getItem('lp_name')||'';
+
+ // Motion-sensor step estimate, foreground only.
+ let tracking=false,steps=0,startedAt=0,elapsedBefore=0,lastPeak=0,armed=true,smooth=0,lastMotionAt=0,handler=null,tick=null;
+ const stepLength=.72;
+ function elapsed(){return elapsedBefore+(tracking?Math.floor((Date.now()-startedAt)/1000):0);}
+ function renderFitness(){
+   $('steps').textContent=steps.toLocaleString();$('distance').textContent=(steps*stepLength/1000).toFixed(2);
+   const s=elapsed();$('activeTime').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+   $('cadence').textContent=tracking&&lastPeak&&Date.now()-lastPeak<5000?Math.round(steps/Math.max(1,(Date.now()-startedAt)/60000)):0;
+   $('homeSteps').textContent=steps.toLocaleString();
+ }
+ function sensorMessage(t,ok=false){$('sensorMessage').textContent=t;$('sensorMessage').classList.toggle('ok',ok);}
+ function motion(e){
+   if(!tracking)return;
+   const a=e.acceleration,g=e.accelerationIncludingGravity;let m;
+   if(a&&(a.x!==null||a.y!==null||a.z!==null))m=Math.hypot(a.x||0,a.y||0,a.z||0);
+   else if(g&&(g.x!==null||g.y!==null||g.z!==null)){const raw=Math.hypot(g.x||0,g.y||0,g.z||0);smooth=smooth?smooth*.9+raw*.1:raw;m=Math.abs(raw-smooth);}
+   else return;
+   lastMotionAt=Date.now();if(m<.55)armed=true;
+   if(m>1.25&&armed&&Date.now()-lastPeak>280){steps++;lastPeak=Date.now();armed=false;renderFitness();}
+ }
+ async function startFitness(){
+   if(tracking)return;
+   if(!window.isSecureContext){sensorMessage('This page is not in a secure HTTPS context. Publish/open LIFEPATH through an HTTPS website, then try again.');return;}
+   if(!('DeviceMotionEvent' in window)){sensorMessage('This browser/device does not provide motion sensor access. Try the latest Chrome on Android.');return;}
+   $('startTracking').disabled=true;sensorMessage('Requesting access to your phone motion sensor…');
+   try{
+     if(typeof DeviceMotionEvent.requestPermission==='function'){const permission=await DeviceMotionEvent.requestPermission();if(permission!=='granted')throw new Error('Motion permission was denied. Check Chrome site permissions and allow motion/sensors.');}
+     tracking=true;startedAt=Date.now();lastMotionAt=0;handler=motion;window.addEventListener('devicemotion',handler,true);
+     $('fitnessStatus').textContent='Tracking';$('startTracking').disabled=true;$('stopTracking').disabled=false;
+     sensorMessage('Sensor access is on. Keep this page open and walk naturally with your phone.',true);
+     tick=setInterval(renderFitness,1000);
+     setTimeout(()=>{if(tracking&&!lastMotionAt)sensorMessage('No motion readings yet. Check Chrome site permissions, keep this page open and gently move your phone.');},5000);
+   }catch(err){$('startTracking').disabled=false;$('fitnessStatus').textContent='Not started';sensorMessage(err.message||'Could not access motion sensor.');}
+ }
+ function stopFitness(){if(!tracking)return;elapsedBefore=elapsed();tracking=false;if(handler)window.removeEventListener('devicemotion',handler,true);if(tick)clearInterval(tick);handler=null;tick=null;$('startTracking').disabled=false;$('stopTracking').disabled=true;$('fitnessStatus').textContent='Paused';sensorMessage('Tracking paused. Your current test data remains on screen.');renderFitness();}
+ $('startTracking').addEventListener('click',startFitness);$('stopTracking').addEventListener('click',stopFitness);
+ $('resetTracking').addEventListener('click',()=>{stopFitness();steps=0;elapsedBefore=0;lastPeak=0;lastMotionAt=0;armed=true;smooth=0;$('fitnessStatus').textContent='Not started';sensorMessage('Counter reset. Start tracking when you are ready.');renderFitness();});
+ renderFitness();
+})();
+</script>
+</body>
+</html>
